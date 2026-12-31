@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordSearch — Offline Word Search Worksheet Maker</title>
+<meta name="description" content="Make printable word-search worksheets offline in your browser. Up to 40 words, grids to 20x20, class variant packs with answer keys. USD 6.99 one-time, no subscription.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>WordSearch — Offline Word Search Worksheet Maker</h1>
+  <p class="price">USD 6.99 one-time purchase. No subscription, no account, no renewal.</p>
+  <p>Worksheets are made entirely offline in your browser. Your word lists never leave this device and are never uploaded. Up to 40 words, grids up to 20×20, and a one-click class variant pack (1–30 variants from the same list, each with its own answer key).</p>
+  <ul class="exclusions">
+    <li>No crosswords or clues</li>
+    <li>No puzzle books, trim sizes, bleed, gutters or page-number collections</li>
+    <li>No sudoku, maze or bingo</li>
+    <li>No bulk book PDF export and no PNG export (save as PDF from the browser print dialog)</li>
+    <li>No shaped grids (heart or star outlines)</li>
+    <li>No word-search teaching content, no upload, no account and no subscription</li>
+  </ul>
+</header>
+
+<main>
+  <section class="panel" id="controls">
+    <label>Word list (one word per line, or comma-separated)
+      <textarea id="words" rows="8" placeholder="APPLE&#10;BANANA&#10;ORANGE"></textarea>
+    </label>
+    <div class="row">
+      <label>Title / topic <input id="title" type="text" value="Word Search"></label>
+      <label>Seed <input id="seed" type="text" value=""></label>
+      <label>Grid size
+        <select id="size"><option>10</option><option>12</option><option selected>15</option><option>18</option><option>20</option></select>
+      </label>
+      <label>Difficulty
+        <select id="difficulty"><option value="easy">Easy (across/down)</option><option value="medium" selected>Medium (+diagonals)</option><option value="hard">Hard (8 directions)</option></select>
+      </label>
+      <label>Variants (1–30) <input id="variants" type="number" min="1" max="30" value="1"></label>
+      <label>Paper
+        <select id="paper"><option value="Letter" selected>US Letter</option><option value="A4">A4</option></select>
+      </label>
+    </div>
+    <div class="row toggles">
+      <label><input id="accent" type="checkbox" checked> Strip accents (CAFÉ → CAFE)</label>
+      <label><input id="wordbank" type="checkbox" checked> Show word bank</label>
+      <label><input id="keysAtEnd" type="checkbox" checked> Answer keys at end</label>
+    </div>
+    <div class="row buttons">
+      <button id="sampleBtn" type="button">Load sample words</button>
+      <button id="genBtn" type="button">Generate worksheets</button>
+      <button id="printAllBtn" type="button">Print all</button>
+      <button id="printCurrentBtn" type="button">Print current</button>
+      <label>Current variant <input id="variantNum" type="number" min="1" max="30" value="1"></label>
+    </div>
+    <p id="status" role="status"></p>
+    <p id="skipReport" class="skip"></p>
+  </section>
+
+  <section id="preview" aria-live="polite"></section>
+</main>
+
+<footer>
+  <p>Privacy details: <a href="./PRIVACY.md">PRIVACY.md</a>. Planned Microsoft Store price: USD 6.99 one-time.</p>
+</footer>
+<script src="./app.js"></script>
+</body>
+</html>
